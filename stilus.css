@@ -1,0 +1,14 @@
+body {
+    font-family: system-ui, sans-serif;
+}
+
+#kontener {
+    margin: 1em auto;
+    width: 80%;
+
+    a {
+        color: blue;
+        cursor: pointer;
+        text-decoration: none;
+    }
+}
