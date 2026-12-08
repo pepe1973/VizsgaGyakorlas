@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- Saved with MD Viewer — https://chromewebstore.google.com/detail/md-viewer/bpgiinhckegchpchoalkchkbaebeallo -->
-<!-- Source: file:///C:/Users/Peter/Desktop/vizsga_gyakorlas_2027/webprogramozas/backend/lepes_06/lepes_06_02.md -->
-<!-- Saved at: 2026-11-27 16:20 UTC -->
+<!-- Source: file:///C:/Users/Peter/Desktop/vizsga_gyakorlas_2027/webprogramozas/asztali_konzol/lepes_06/lepes_06_02.md -->
+<!-- Saved at: 2026-12-08 08:19 UTC -->
 <html lang="en" data-theme="light" data-style="technical" data-wrap-code="on" data-mdv-platform="other" style="--mdv-content-max: 1750px;">
 <head>
 <meta charset="utf-8" />
@@ -83,98 +83,210 @@ html,body{margin:0;background-color:var(--mdv-color-bg)}html{--mdv-toc-width: 0;
 </style>
 </head>
 <body>
-<article class="mdv-root"><div class="mdv-content"><h2 id="lego-figura-módosítása-a-serverjs-állományban-2rész">Lego figura módosítása a server.js állományban 2.rész</h2>
-<p>Következő lépésként a <strong>try/catch</strong> blokkal oldjuk meg az id kiolvasását a <strong>req.params</strong>-ból és az adatok kiolvasását a <strong>req.body</strong>-ból.</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-js">app<span class="token punctuation">.</span><span class="token method function property-access">put</span><span class="token punctuation">(</span><span class="token string">'/api/figure-update/:id'</span><span class="token punctuation">,</span> <span class="token keyword">async</span> <span class="token punctuation">(</span><span class="token parameter">req<span class="token punctuation">,</span> res</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">try</span> <span class="token punctuation">{</span>
-        <span class="token keyword">const</span> <span class="token punctuation">{</span> id <span class="token punctuation">}</span> <span class="token operator">=</span> req<span class="token punctuation">.</span><span class="token property-access">params</span><span class="token punctuation">;</span>
+<article class="mdv-root"><div class="mdv-content"><h2 id="legolcsóbb-és-legdrágább-2rész">Legolcsóbb és legdrágább 2.rész</h2>
+<p>Nézzük a kiíratást:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-cs"><span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">SzelsoertekSzamol</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"3.Feladat: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"\tLegolcsóbb Lego figurák: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token class-name"><span class="token keyword">var</span></span> legolcsobbak <span class="token operator">=</span> <span class="token keyword">from</span> figure <span class="token keyword">in</span> LegoLista
+                       <span class="token keyword">where</span> <span class="token class-name">figure</span><span class="token punctuation">.</span>Ar <span class="token operator">==</span> Legolcsobb
+                       <span class="token keyword">select</span> figure<span class="token punctuation">;</span>
 
-        <span class="token keyword">const</span> <span class="token punctuation">{</span> magyarNev<span class="token punctuation">,</span> angolNev<span class="token punctuation">,</span> ar<span class="token punctuation">,</span> magyarMegjegyzes<span class="token punctuation">,</span> angolMegjegyzes<span class="token punctuation">,</span> penznem<span class="token punctuation">,</span> kep <span class="token punctuation">}</span> <span class="token operator">=</span> req<span class="token punctuation">.</span><span class="token property-access">body</span><span class="token punctuation">;</span>
-
-        <span class="token keyword control-flow">return</span> res<span class="token punctuation">.</span><span class="token method function property-access">status</span><span class="token punctuation">(</span><span class="token number">200</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">json</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token literal-property property">msg</span><span class="token operator">:</span> <span class="token string">'Sikeres módosítás!'</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span> <span class="token keyword control-flow">catch</span> <span class="token punctuation">(</span>error<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token keyword control-flow">return</span> res<span class="token punctuation">.</span><span class="token method function property-access">status</span><span class="token punctuation">(</span><span class="token number">500</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">json</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token literal-property property">msg</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Módosítási hiba: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>error<span class="token punctuation">.</span><span class="token property-access">message</span><span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name">LegoFigure</span> figure <span class="token keyword">in</span> legolcsobbak<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"\t</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">figure<span class="token punctuation">.</span>Nev</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
     <span class="token punctuation">}</span>
-<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"\tLegdrágább Lego figurák: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token class-name"><span class="token keyword">var</span></span> legdragabbak <span class="token operator">=</span> <span class="token keyword">from</span> figure <span class="token keyword">in</span> LegoLista
+                       <span class="token keyword">where</span> <span class="token class-name">figure</span><span class="token punctuation">.</span>Ar <span class="token operator">==</span> Legdragabb
+                       <span class="token keyword">select</span> figure<span class="token punctuation">;</span>
+
+    <span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name">LegoFigure</span> figure <span class="token keyword">in</span> legdragabbak<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"\t</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">figure<span class="token punctuation">.</span>Nev</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
 </code></pre></div>
 <h3 id="lényeg">Lényeg:</h3>
-<p>A kód egy meglévő LEGO figura módosítására szolgáló PUT végpontot definiál az Express alkalmazásban. A kérésből kiolvassa a figura azonosítóját és a módosításhoz szükséges adatokat, majd sikeres feldolgozás vagy hiba esetén JSON-választ küld.</p>
-<ul>
-<li><strong>app.put(‘/api/figure-update/:id’, …)</strong> – létrehozza a LEGO figura módosítására szolgáló PUT útvonalat.</li>
-<li><strong>async (req, res) =&gt; {}</strong> – aszinkron callback függvény, amely a kérés feldolgozását végzi.</li>
-<li><strong>try</strong> – a hibakezelésre szolgáló blokk, amelyben a program megpróbálja végrehajtani a műveleteket.</li>
-<li><strong>const { id } = req.params</strong> – kiolvassa az URL útvonalparaméteréből a módosítandó LEGO figura azonosítóját.</li>
-<li><strong>const { … } = req.body</strong> – objektum-destructuring segítségével kiemeli a módosításhoz szükséges adatokat a kérés törzséből.</li>
-<li><strong>return res.status(200).json(…)</strong> – HTTP 200-as státuszkóddal (OK) JSON-választ küld a sikeres módosításról.</li>
-<li><strong>catch (error)</strong> – kezeli a try blokkban fellépő hibákat.</li>
-<li><strong>return res.status(500).json(…)</strong> – HTTP 500-as státuszkóddal (Internal Server Error) JSON-választ küld a szerveroldali hibáról.</li>
-</ul>
-<h3 id="reqparams">req.params</h3>
-<p>A <strong>req.params</strong> az Express alkalmazásban az URL útvonalában (route) megadott dinamikus paramétereket tartalmazza. Segítségével az útvonal részeként átadott értékeket érhetjük el.</p>
-<ul>
-<li><strong>Útvonalparaméterek tárolása</strong>: az URL-ben szereplő dinamikus értékeket tartalmazza.</li>
-<li><strong>Adatok elérése</strong>: az útvonalparaméterek a paraméter nevén keresztül érhetők el.</li>
-<li><strong>Dinamikus útvonalak</strong>: lehetővé teszi, hogy ugyanaz az útvonal különböző adatok kezelésére szolgáljon.</li>
-<li><strong>Objektum formátum</strong>: a paramétereket egy objektumban tárolja, amelyek értékei általában karakterláncok (String).</li>
-</ul>
-<p>A teljes <strong>server.js</strong> állomány:</p>
-<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="JavaScript"><pre data-mdv-highlighted="1" data-lang="JavaScript"><code class="language-js"><span class="token keyword">const</span> dotenv <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'dotenv'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-dotenv<span class="token punctuation">.</span><span class="token method function property-access">config</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<ol>
+<li><strong>public static void</strong> – Nyilvános, statikus metódus, amely nem ad vissza értéket.</li>
+<li><strong>SzelsoertekSzamol()</strong> – A metódus neve. Nem fogad paramétereket.</li>
+<li><strong>Console.WriteLine()</strong> – Kiírja a konzolra a feladat sorszámát és a legolcsóbb LEGO-figurák megnevezését.</li>
+<li><strong>var legolcsobbak</strong> – Létrehoz egy változót, amely a legolcsóbb LEGO-figurákat tartalmazó LINQ-lekérdezés eredményét tárolja.</li>
+<li><strong>from figure in LegoLista</strong> – Végigvizsgálja a LegoLista elemeit. Az aktuális LEGO-figurát a figure változó képviseli.</li>
+<li><strong>where <a href="http://figure.Ar" target="_blank" rel="noopener noreferrer">figure.Ar</a> == Legolcsobb</strong> – Kiválasztja azokat a figurákat, amelyek ára megegyezik a legolcsóbb árral.</li>
+<li><strong>select figure</strong> – A feltételnek megfelelő teljes LEGO-figura objektumokat választja ki.</li>
+<li><strong>foreach (LegoFigure figure in legolcsobbak)</strong> – Végiglépked a legolcsóbb figurák listáján.</li>
+<li><strong>Console.WriteLine($“\t{figure.Nev}”);</strong> – Kiírja a legolcsóbb figurák nevét, tabulátorral beljebb kezdve.</li>
+<li><strong>var legdragabbak</strong> – Egy újabb LINQ-lekérdezést tárol, amely a legdrágább LEGO-figurákat keresi meg.</li>
+<li><strong>where <a href="http://figure.Ar" target="_blank" rel="noopener noreferrer">figure.Ar</a> == Legdragabb</strong> – Kiválasztja azokat a figurákat, amelyek ára megegyezik a legdrágább árral.</li>
+<li><strong>select figure</strong>– Kiválasztja a feltételnek megfelelő teljes LEGO-figura objektumokat.</li>
+<li><strong>foreach (LegoFigure figure in legdragabbak)</strong> – Végiglépked a legdrágább figurák eredménylistáján, és kiírja azok nevét.</li>
+</ol>
+<p><strong>Összefoglalás</strong>: A metódus LINQ-lekérdezések segítségével megkeresi a LegoLista listában a legolcsóbb és a legdrágább LEGO-figurákat. Kiírja az összes olyan figura nevét, amelynek ára megegyezik a meghatározott szélsőértékkel. Ha több figurának is azonos a legalacsonyabb vagy legmagasabb ára, mindegyik megjelenik a konzolon.</p>
+<p>A teljes <strong>Legofigure.cs</strong> állomány:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-cs"><span class="token keyword">using</span> <span class="token namespace">System</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Collections<span class="token punctuation">.</span>Generic</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Linq</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Text</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>IO</span><span class="token punctuation">;</span>
 
-<span class="token keyword">const</span> express <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'express'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token keyword">const</span> app <span class="token operator">=</span> <span class="token function">express</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-<span class="token keyword">const</span> <span class="token constant">PORT</span> <span class="token operator">=</span> process<span class="token punctuation">.</span><span class="token property-access">env</span><span class="token punctuation">.</span><span class="token constant">PORT</span> <span class="token operator">||</span> <span class="token number">3600</span><span class="token punctuation">;</span>
+<span class="token keyword">namespace</span> <span class="token namespace">LegoKonzol</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">LegoFigure</span>
+    <span class="token punctuation">{</span>
+        <span class="token comment">// Példányszintű adattagok (mezők)</span>
+        <span class="token keyword">private</span> <span class="token class-name"><span class="token keyword">int</span></span> osszesDarabszam<span class="token punctuation">;</span>
+        <span class="token keyword">private</span> <span class="token class-name"><span class="token keyword">int</span></span> eladottDarabszam<span class="token punctuation">;</span>
 
-<span class="token keyword">const</span> dbConnect <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'./utils/dbConnection.js'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token comment">// Property-k</span>
+        <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span><span class="token punctuation">?</span></span> Nev <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+        <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> Ar <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+        <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span><span class="token punctuation">?</span></span> Tematika <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+        <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">double</span></span> Magassag <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+        <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">bool</span></span> VanE <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+        <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span><span class="token punctuation">?</span></span> OsszesDarabszam
+        <span class="token punctuation">{</span>
+            <span class="token keyword">get</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> osszesDarabszam<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+            <span class="token keyword">set</span>
+            <span class="token punctuation">{</span>
+                <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">value</span> <span class="token operator">==</span> <span class="token keyword">null</span><span class="token punctuation">)</span> osszesDarabszam <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+                <span class="token keyword">else</span> osszesDarabszam <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span> <span class="token keyword">value</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span><span class="token punctuation">?</span></span> EladottDarabszam
+        <span class="token punctuation">{</span>
+            <span class="token keyword">get</span> <span class="token punctuation">{</span> <span class="token keyword">return</span> eladottDarabszam<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+            <span class="token keyword">set</span>
+            <span class="token punctuation">{</span>
+                <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">value</span> <span class="token operator">==</span> <span class="token keyword">null</span><span class="token punctuation">)</span> eladottDarabszam <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+                <span class="token keyword">else</span> eladottDarabszam <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span><span class="token keyword">value</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
 
-<span class="token function">dbConnect</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
-    <span class="token punctuation">.</span><span class="token method function property-access">then</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
-        <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span><span class="token string">'Sikeres adatbáziscsatlakozás!'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        app<span class="token punctuation">.</span><span class="token method function property-access">listen</span><span class="token punctuation">(</span><span class="token constant">PORT</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
-            <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">log</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">http://localhost:</span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span><span class="token constant">PORT</span><span class="token interpolation-punctuation punctuation">}</span></span><span class="token string">/api</span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span><span class="token punctuation">)</span>
-    <span class="token punctuation">.</span><span class="token keyword control-flow">catch</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token parameter">error</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
-        <span class="token console class-name">console</span><span class="token punctuation">.</span><span class="token method function property-access">error</span><span class="token punctuation">(</span><span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Kezdési hiba: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>error<span class="token punctuation">.</span><span class="token property-access">message</span><span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token comment">// Konstruktor</span>
+        <span class="token keyword">public</span> <span class="token function">LegoFigure</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> nev<span class="token punctuation">,</span>  <span class="token class-name"><span class="token keyword">int</span></span> ar<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">string</span></span> tem<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">double</span></span> mag<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">bool</span></span> vanE<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">?</span></span> od<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">?</span></span> ed<span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>Nev <span class="token operator">=</span> nev<span class="token punctuation">;</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>Ar <span class="token operator">=</span> ar<span class="token punctuation">;</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>Tematika <span class="token operator">=</span> tem<span class="token punctuation">;</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>Magassag <span class="token operator">=</span> mag<span class="token punctuation">;</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>VanE <span class="token operator">=</span> vanE<span class="token punctuation">;</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>OsszesDarabszam <span class="token operator">=</span> od<span class="token punctuation">;</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span>EladottDarabszam <span class="token operator">=</span> ed<span class="token punctuation">;</span>
+            LegoSzam<span class="token operator">++</span><span class="token punctuation">;</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>TematikaLista<span class="token punctuation">.</span><span class="token function">Contains</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>Tematika<span class="token punctuation">)</span><span class="token punctuation">)</span> TematikaLista<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>Tematika<span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>Ar <span class="token operator">&lt;=</span> Legolcsobb<span class="token punctuation">)</span> Legolcsobb <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>Ar<span class="token punctuation">;</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span>Ar <span class="token operator">&gt;=</span> Legdragabb<span class="token punctuation">)</span> Legdragabb <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">.</span>Ar<span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
 
-<span class="token comment">// POST - új Lego figura létrehozása</span>
-app<span class="token punctuation">.</span><span class="token method function property-access">use</span><span class="token punctuation">(</span>express<span class="token punctuation">.</span><span class="token method function property-access">json</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token comment">// Statikus (osztályszintű) adattagok</span>
+        <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token keyword">readonly</span> <span class="token class-name">List<span class="token punctuation">&lt;</span>LegoFigure<span class="token punctuation">&gt;</span></span> LegoLista <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
 
-<span class="token keyword">const</span> <span class="token maybe-class-name">LegoFigureModel</span> <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'./models/LegoFigureModel.js'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">ListaFeltolt</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> filenev<span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">using</span> <span class="token class-name">StreamReader</span> sr <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span>filenev<span class="token punctuation">,</span> Encoding<span class="token punctuation">.</span>UTF8<span class="token punctuation">)</span><span class="token punctuation">;</span>
 
-app<span class="token punctuation">.</span><span class="token method function property-access">post</span><span class="token punctuation">(</span><span class="token string">'/api/new-figure'</span><span class="token punctuation">,</span> <span class="token keyword">async</span> <span class="token punctuation">(</span><span class="token parameter">req<span class="token punctuation">,</span> res</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">try</span> <span class="token punctuation">{</span>
-        <span class="token keyword">const</span> <span class="token punctuation">{</span> magyarNev<span class="token punctuation">,</span> angolNev<span class="token punctuation">,</span> ar<span class="token punctuation">,</span> magyarMegjegyzes<span class="token punctuation">,</span> angolMegjegyzes<span class="token punctuation">,</span> penznem<span class="token punctuation">,</span> kep <span class="token punctuation">}</span> <span class="token operator">=</span> req<span class="token punctuation">.</span><span class="token property-access">body</span><span class="token punctuation">;</span>
-        <span class="token keyword">const</span> newLegoFigure <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">LegoFigureModel</span><span class="token punctuation">(</span><span class="token punctuation">{</span>
-            magyarNev<span class="token punctuation">,</span>
-            angolNev<span class="token punctuation">,</span>
-            ar<span class="token punctuation">,</span>
-            magyarMegjegyzes<span class="token punctuation">,</span>
-            angolMegjegyzes<span class="token punctuation">,</span>
-            penznem<span class="token punctuation">,</span>
-            kep<span class="token punctuation">,</span>
-        <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">?</span></span> elsoSor <span class="token operator">=</span> sr<span class="token punctuation">.</span><span class="token function">ReadLine</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 
-        <span class="token keyword control-flow">await</span> newLegoFigure<span class="token punctuation">.</span><span class="token method function property-access">save</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-        <span class="token keyword control-flow">return</span> res<span class="token punctuation">.</span><span class="token method function property-access">status</span><span class="token punctuation">(</span><span class="token number">201</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">json</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token literal-property property">msg</span><span class="token operator">:</span> <span class="token string">'Sikeres feltöltés!'</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span> <span class="token keyword control-flow">catch</span> <span class="token punctuation">(</span>error<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token keyword control-flow">return</span> res<span class="token punctuation">.</span><span class="token method function property-access">status</span><span class="token punctuation">(</span><span class="token number">500</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">json</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token literal-property property">msg</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Feltöltési hiba: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>error<span class="token punctuation">.</span><span class="token property-access">message</span><span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token keyword">while</span> <span class="token punctuation">(</span><span class="token operator">!</span>sr<span class="token punctuation">.</span>EndOfStream<span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                <span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">?</span></span> sor <span class="token operator">=</span> sr<span class="token punctuation">.</span><span class="token function">ReadLine</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token keyword">if</span> <span class="token punctuation">(</span>sor <span class="token operator">!=</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+                <span class="token punctuation">{</span>
+                    <span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> tomb <span class="token operator">=</span> sor<span class="token punctuation">.</span><span class="token function">Split</span><span class="token punctuation">(</span><span class="token char">';'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token class-name"><span class="token keyword">string</span></span> nev <span class="token operator">=</span> tomb<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+                    <span class="token class-name"><span class="token keyword">int</span></span> ar <span class="token operator">=</span> Int32<span class="token punctuation">.</span><span class="token function">Parse</span><span class="token punctuation">(</span>tomb<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token class-name"><span class="token keyword">string</span></span> tem <span class="token operator">=</span> tomb<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+                    <span class="token class-name"><span class="token keyword">double</span></span> mag <span class="token operator">=</span> Double<span class="token punctuation">.</span><span class="token function">Parse</span><span class="token punctuation">(</span>tomb<span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token class-name"><span class="token keyword">bool</span></span> vanE <span class="token operator">=</span> Boolean<span class="token punctuation">.</span><span class="token function">Parse</span><span class="token punctuation">(</span>tomb<span class="token punctuation">[</span><span class="token number">4</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">?</span></span> od <span class="token operator">=</span> <span class="token keyword">string</span><span class="token punctuation">.</span><span class="token function">IsNullOrWhiteSpace</span><span class="token punctuation">(</span>tomb<span class="token punctuation">[</span><span class="token number">5</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token punctuation">?</span> <span class="token keyword">null</span> <span class="token punctuation">:</span> Int32<span class="token punctuation">.</span><span class="token function">Parse</span><span class="token punctuation">(</span>tomb<span class="token punctuation">[</span><span class="token number">5</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">?</span></span> ed <span class="token operator">=</span> <span class="token keyword">string</span><span class="token punctuation">.</span><span class="token function">IsNullOrWhiteSpace</span><span class="token punctuation">(</span>tomb<span class="token punctuation">[</span><span class="token number">6</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token punctuation">?</span> <span class="token keyword">null</span> <span class="token punctuation">:</span> Int32<span class="token punctuation">.</span><span class="token function">Parse</span><span class="token punctuation">(</span>tomb<span class="token punctuation">[</span><span class="token number">6</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    <span class="token class-name">LegoFigure</span> lf <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span>nev<span class="token punctuation">,</span> ar<span class="token punctuation">,</span> tem<span class="token punctuation">,</span> mag<span class="token punctuation">,</span> vanE<span class="token punctuation">,</span> od<span class="token punctuation">,</span> ed<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                    LegoLista<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span>lf<span class="token punctuation">)</span><span class="token punctuation">;</span>
+                <span class="token punctuation">}</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment">// 1. Feladat</span>
+        <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token class-name"><span class="token keyword">int</span></span> LegoSzam <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">Legofiguraszamol</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"1.Feladat: A figurák száma: </span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">LegoSzam</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment">// 2. Feladat</span>
+        <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token class-name">List<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">&gt;</span></span> TematikaLista <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">TematikaFelsorol</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"2.Feladat: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+            <span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> tematika <span class="token keyword">in</span> TematikaLista<span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"\t</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">tematika</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment">// 3. Feladat</span>
+        <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token class-name"><span class="token keyword">int</span></span> Legolcsobb <span class="token operator">=</span> Int32<span class="token punctuation">.</span>MaxValue<span class="token punctuation">;</span>
+        <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token class-name"><span class="token keyword">int</span></span> Legdragabb <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">void</span></span> <span class="token function">SzelsoertekSzamol</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"3.Feladat: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"\tLegolcsóbb Lego figurák: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token class-name"><span class="token keyword">var</span></span> legolcsobbak <span class="token operator">=</span> <span class="token keyword">from</span> figure <span class="token keyword">in</span> LegoLista
+                            <span class="token keyword">where</span> <span class="token class-name">figure</span><span class="token punctuation">.</span>Ar <span class="token operator">==</span> Legolcsobb
+                            <span class="token keyword">select</span> figure<span class="token punctuation">;</span>
+
+            <span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name">LegoFigure</span> figure <span class="token keyword">in</span> legolcsobbak<span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"\t</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">figure<span class="token punctuation">.</span>Nev</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+
+            Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token string">"\tLegdrágább Lego figurák: "</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+            <span class="token class-name"><span class="token keyword">var</span></span> legdragabbak <span class="token operator">=</span> <span class="token keyword">from</span> figure <span class="token keyword">in</span> LegoLista
+                            <span class="token keyword">where</span> <span class="token class-name">figure</span><span class="token punctuation">.</span>Ar <span class="token operator">==</span> Legdragabb
+                            <span class="token keyword">select</span> figure<span class="token punctuation">;</span>
+
+            <span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name">LegoFigure</span> figure <span class="token keyword">in</span> legdragabbak<span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                Console<span class="token punctuation">.</span><span class="token function">WriteLine</span><span class="token punctuation">(</span><span class="token interpolation-string"><span class="token string">$"\t</span><span class="token interpolation"><span class="token punctuation">{</span><span class="token expression language-csharp">figure<span class="token punctuation">.</span>Nev</span><span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
     <span class="token punctuation">}</span>
-<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+<p>A teljes <strong>Program.cs</strong> állomány:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="C#"><pre data-mdv-highlighted="1" data-lang="C#"><code class="language-cs"><span class="token keyword">using</span> <span class="token namespace">LegoKonzol</span><span class="token punctuation">;</span>
 
-<span class="token comment">// PUT - Lego figura módosítása</span>
-app<span class="token punctuation">.</span><span class="token method function property-access">put</span><span class="token punctuation">(</span><span class="token string">'/api/figure-update/:id'</span><span class="token punctuation">,</span> <span class="token keyword">async</span> <span class="token punctuation">(</span><span class="token parameter">req<span class="token punctuation">,</span> res</span><span class="token punctuation">)</span> <span class="token arrow operator">=&gt;</span> <span class="token punctuation">{</span>
-    <span class="token keyword control-flow">try</span> <span class="token punctuation">{</span>
-        <span class="token keyword">const</span> <span class="token punctuation">{</span> id <span class="token punctuation">}</span> <span class="token operator">=</span> req<span class="token punctuation">.</span><span class="token property-access">params</span><span class="token punctuation">;</span>
+LegoFigure<span class="token punctuation">.</span><span class="token function">ListaFeltolt</span><span class="token punctuation">(</span><span class="token string">"lego_figurak.txt"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+LegoFigure<span class="token punctuation">.</span><span class="token function">Legofiguraszamol</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+LegoFigure<span class="token punctuation">.</span><span class="token function">TematikaFelsorol</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+LegoFigure<span class="token punctuation">.</span><span class="token function">SzelsoertekSzamol</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
 
-        <span class="token keyword">const</span> <span class="token punctuation">{</span> magyarNev<span class="token punctuation">,</span> angolNev<span class="token punctuation">,</span> ar<span class="token punctuation">,</span> magyarMegjegyzes<span class="token punctuation">,</span> angolMegjegyzes<span class="token punctuation">,</span> penznem<span class="token punctuation">,</span> kep <span class="token punctuation">}</span> <span class="token operator">=</span> req<span class="token punctuation">.</span><span class="token property-access">body</span><span class="token punctuation">;</span>
-
-        <span class="token keyword control-flow">return</span> res<span class="token punctuation">.</span><span class="token method function property-access">status</span><span class="token punctuation">(</span><span class="token number">200</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">json</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token literal-property property">msg</span><span class="token operator">:</span> <span class="token string">'Sikeres módosítás!'</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span> <span class="token keyword control-flow">catch</span> <span class="token punctuation">(</span>error<span class="token punctuation">)</span> <span class="token punctuation">{</span>
-        <span class="token keyword control-flow">return</span> res<span class="token punctuation">.</span><span class="token method function property-access">status</span><span class="token punctuation">(</span><span class="token number">500</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token method function property-access">json</span><span class="token punctuation">(</span><span class="token punctuation">{</span> <span class="token literal-property property">msg</span><span class="token operator">:</span> <span class="token template-string"><span class="token template-punctuation string">`</span><span class="token string">Módosítási hiba: </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">${</span>error<span class="token punctuation">.</span><span class="token property-access">message</span><span class="token interpolation-punctuation punctuation">}</span></span><span class="token template-punctuation string">`</span></span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
-    <span class="token punctuation">}</span>
-<span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+Console<span class="token punctuation">.</span><span class="token function">ReadKey</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+</code></pre></div>
+<p>A kimenet:</p>
+<div class="mdv-code-block" data-mdv-highlighted="1" data-lang="Bash"><pre data-mdv-highlighted="1" data-lang="Bash"><code class="language-bash"><span class="token number">1</span>.Feladat: A figurák száma: <span class="token number">68</span>
+<span class="token number">2</span>.Feladat:
+        Harry Potter
+        Ninjago
+        Marvel
+        Star Wars
+        City
+        DC Comics
+<span class="token number">3</span>.Feladat:
+        Legolcsóbb Lego figurák:
+        Harley Quinn
+        Legdrágább Lego figurák:
+        Neville Longbottom
 </code></pre></div>
 </div></article>
 </body>
