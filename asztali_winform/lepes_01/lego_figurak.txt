@@ -1,0 +1,69 @@
+név;ár;tematika;magasság (cm);van-e raktáron;összes darabszám;eladott darabszám
+Albus Dumbledore;3790;Harry Potter;4,3;false;;
+Zane;10590;Ninjago;4,0;true;31;17
+Doctor Strange;3090;Marvel;4,7;true;73;31
+Captain America;5390;Marvel;4,4;true;86;71
+Stormtrooper;6890;Star Wars;4,8;true;34;2
+Tűzoltó;9290;City;4,4;true;32;20
+Catwoman;6690;DC Comics;4,7;false;;
+Pilóta;12990;City;4,0;true;36;35
+Severus Snape;14990;Harry Potter;4,2;false;;
+Lloyd;11490;Ninjago;4,3;true;70;63
+Grogu;3590;Star Wars;4,9;true;24;20
+Wolverine;5290;Marvel;4,9;false;;
+Black Panther;2890;Marvel;4,3;false;;
+Luna Lovegood;14790;Harry Potter;4,2;true;92;92
+Hagrid;4190;Harry Potter;4,8;true;103;82
+Kai;9990;Ninjago;4,0;false;;
+Iron Man;5290;Marvel;4,4;true;69;22
+Aquaman;14190;DC Comics;5,1;true;112;81
+Nightwing;14190;DC Comics;4,7;true;52;48
+Postás;5390;City;4,6;true;81;41
+Lord Voldemort;13790;Harry Potter;3,8;true;117;106
+Bellatrix Lestrange;9090;Harry Potter;4,1;true;117;72
+R2-D2;3290;Star Wars;3,9;false;;
+Joker;2990;DC Comics;5,2;true;21;21
+Mentős;13390;City;5,1;true;38;33
+Master Wu;12090;Ninjago;5,2;true;96;39
+Versenyző;11490;City;5,2;true;61;57
+Green Lantern;14490;DC Comics;4,4;true;33;4
+Spider-Man;9890;Marvel;3,8;true;80;28
+Űrhajós;1390;City;3,9;true;34;4
+Yoda;2090;Star Wars;5,0;true;70;30
+Superman;8390;DC Comics;4,7;true;74;16
+Neville Longbottom;15890;Harry Potter;4,6;true;105;60
+Garmadon;11690;Ninjago;4,1;true;89;55
+Chewbacca;10290;Star Wars;4,4;false;;
+Luke Skywalker;2590;Star Wars;4,7;true;12;6
+Draco Malfoy;9890;Harry Potter;4,9;true;36;12
+Skylor;6090;Ninjago;4,6;true;59;11
+Szakács;8390;City;4,4;true;61;51
+Cole;15290;Ninjago;3,9;true;16;7
+Thor;5490;Marvel;4,4;false;;
+PIXAL;6690;Ninjago;5,0;true;26;12
+Harley Quinn;1290;DC Comics;5,2;true;105;100
+Harry Potter;12890;Harry Potter;4,2;false;;
+Hegyi mentő;5190;City;4,1;true;12;9
+Nya;15090;Ninjago;3,9;true;12;0
+The Flash;13490;DC Comics;4,5;true;12;8
+Ant-Man;3290;Marvel;5,0;true;81;8
+Búvár;7290;City;4,4;true;79;76
+Hermione Granger;2290;Harry Potter;4,7;false;;
+Pythor;15690;Ninjago;4,5;true;31;20
+Darth Vader;7390;Star Wars;4,2;true;90;82
+Leia Organa;8890;Star Wars;4,4;true;6;3
+Hulk;15690;Marvel;5,2;true;73;27
+Wonder Woman;14190;DC Comics;4,2;true;117;8
+Obi-Wan Kenobi;7490;Star Wars;4,3;true;61;53
+Deadpool;15190;Marvel;4,8;true;90;70
+Rendőr;8890;City;5,1;true;117;17
+Építőmunkás;7990;City;4,0;true;100;70
+Robin;5190;DC Comics;4,2;true;96;43
+Boba Fett;6490;Star Wars;4,8;true;69;62
+Jay;7690;Ninjago;5,1;true;16;13
+The Mandalorian;8290;Star Wars;3,9;true;103;16
+Black Widow;7990;Marvel;4,0;false;;
+Loki;15390;Marvel;4,8;true;19;2
+Batman;5090;DC Comics;4,6;true;79;70
+Han Solo;4990;Star Wars;4,4;true;44;23
+Ron Weasley;2290;Harry Potter;5,1;true;92;31
